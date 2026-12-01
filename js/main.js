@@ -54,3 +54,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+
+/* Hero 3D model: closer default framing on wide screens only, so the
+   wings never get clipped on phones where the model already fills the box. */
+(function () {
+  var model = document.querySelector(".hero__model");
+  if (!model) {
+    return;
+  }
+
+  var wide = window.matchMedia("(min-width: 961px)");
+
+  function applyOrbit() {
+    model.setAttribute(
+      "camera-orbit",
+      wide.matches ? "-90deg 73deg 82%" : "-90deg 73deg 86%"
+    );
+  }
+
+  applyOrbit();
+
+  if (wide.addEventListener) {
+    wide.addEventListener("change", applyOrbit);
+  } else {
+    wide.addListener(applyOrbit);
+  }
+})();

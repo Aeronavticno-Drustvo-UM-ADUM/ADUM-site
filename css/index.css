@@ -300,48 +300,58 @@
 }
 .hero--aircraft {
   position: relative;
-  min-height: 740px;
+  min-height: clamp(600px, calc(100svh - var(--header-height)), 780px);
   overflow: hidden;
-  color: #fff;
+  color: #1f2d3a;
   background:
+    /* high, diffused summer sunlight */
+    radial-gradient(ellipse 62% 48% at 16% -10%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 64%),
+    radial-gradient(ellipse 50% 38% at 84% -8%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 66%),
+    /* deep blue overhead fading to a bright horizon */
     linear-gradient(
-      90deg,
-      rgba(8, 24, 39, 0.92) 0%,
-      rgba(8, 24, 39, 0.65) 42%,
-      rgba(8, 24, 39, 0.12) 100%
-    ),
-    url("images/hero-sky.jpg") center 45% / cover no-repeat;
+      180deg,
+      #4599d6 0%,
+      #55a7df 18%,
+      #74bce8 38%,
+      #97cfee 56%,
+      #bce2f6 72%,
+      #d8f0fc 86%,
+      #eef9ff 95%,
+      #fbfeff 100%
+    );
 }
 
-.hero--aircraft::before {
+/* keep the dark stock hero layers off this variant */
+.hero.hero--aircraft::before {
+  content: none;
+}
+
+/* soft photographic cloud layer over the gradient sky */
+.hero.hero--aircraft::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: 0.16;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: linear-gradient(to right, transparent, black);
+  background: url("../images/hero-clouds.webp") center bottom / cover no-repeat;
 }
 
 .hero__inner {
   position: relative;
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
-  width: min(1240px, 100%);
-  min-height: 740px;
+  justify-content: center;
+  width: min(1280px, 100%);
+  min-height: clamp(600px, calc(100svh - var(--header-height)), 780px);
   margin: 0 auto;
-  padding: 50px 14px 60px;
+  padding: 40px 24px 48px;
 }
 
 .hero__content {
   position: relative;
   z-index: 2;
-
+  text-align: center;
 }
 
 .hero__eyebrow {
@@ -366,17 +376,19 @@
 }
 
 .hero__content h1 {
-  margin: 24px 0;
-  font-size: clamp(3rem, 5.5vw, 5.5rem);
-  line-height: 1;
-letter-spacing: 2px;
+  margin: 0;
+  color: #1d2b38;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: 0.06em;
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .hero__content h1 span {
   display: block;
-  margin-top: 8px;
-  color: #ff985c;
+  margin-top: 6px;
+  color: var(--orange-dark);
 }
 
 .hero__lead {
@@ -458,10 +470,13 @@ letter-spacing: 2px;
 
 .hero__visual {
   position: relative;
+  width: 100%;
+  max-width: 1160px;
   min-width: 0;
-  height: 500px;
-  border: 0;
-  border-radius: 0;
+  height: clamp(380px, 44vw, 560px);
+  margin: 8px auto 0;
+  border: 1px solid rgba(31, 45, 58, 0.2);
+  border-radius: 16px;
   overflow: visible;
   background: transparent;
   box-shadow: none;
@@ -512,20 +527,23 @@ letter-spacing: 2px;
 
 .hero__visual-hint {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
+  left: 50%;
+  bottom: 8px;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #a8b8c8;
+  color: #52697c;
   font-size: 0.65rem;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transform: translateX(-50%);
+  white-space: nowrap;
   pointer-events: none;
 }
 
 .hero__visual-hint span {
-  color: #ff8848;
+  color: var(--orange-dark);
   font-size: 1.2rem;
 }
 
@@ -567,19 +585,13 @@ letter-spacing: 2px;
 
 
 @media (max-width: 960px) {
-    .hero__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+  .hero__inner {
     padding-right: 22px;
     padding-left: 22px;
   }
 
-  .hero__content h1 {
-    font-size: clamp(2.8rem, 6vw, 4rem);
-  }
-
   .hero__visual {
-    height: 410px;
+    height: 430px;
   }
 
   .hero__signature {
@@ -607,14 +619,14 @@ letter-spacing: 2px;
   }
 
   .hero__inner {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 65px 20px 85px;
+    gap: 0;
+    padding: 34px 16px 46px;
   }
 
   .hero__content h1 {
-    margin: 20px 0;
-    font-size: clamp(3rem, 12vw, 4.5rem);
+    margin: 0;
+    font-size: clamp(1.85rem, 9.5vw, 3.1rem);
+    letter-spacing: 0.045em;
   }
 
   .hero__lead {
@@ -636,7 +648,14 @@ letter-spacing: 2px;
   }
 
   .hero__visual {
-    height: 350px;
+    height: 330px;
+    margin-top: 10px;
+  }
+
+  .hero__visual-hint {
+    bottom: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
   }
 
   .hero__scroll {
